@@ -222,20 +222,29 @@
       pwInput.type = pwInput.type === "password" ? "text" : "password";
     };
 
+    function rememberLogin() {
+      try { localStorage.setItem(LS_AUTH, "true"); } catch (e) { /* private mode etc. — ไม่เป็นไร แค่ต้อง login ใหม่ทุกครั้ง */ }
+    }
+    function forgetLogin() {
+      try { localStorage.removeItem(LS_AUTH); } catch (e) {}
+    }
+    function wasLoggedIn() {
+      try { return localStorage.getItem(LS_AUTH) === "true"; } catch (e) { return false; }
+    }
+
+    function showAdmin() {
+      loginScreen.hidden = true;
+      adminPanel.hidden = false;
+    }
+
     function checkLogin() {
-      if (localStorage.getItem(LS_AUTH) === "true") {
-        loginScreen.hidden = true;
-        adminPanel.hidden = false;
-        initAdmin();
-      }
+      if (wasLoggedIn()) showAdmin();
     }
 
     pwBtn.onclick = function () {
       if (pwInput.value === CORRECT_PW) {
-        localStorage.setItem(LS_AUTH, "true");
-        loginScreen.hidden = true;
-        adminPanel.hidden = false;
-        initAdmin();
+        rememberLogin();
+        showAdmin();
       } else {
         pwInput.style.borderColor = "var(--danger)";
         setTimeout(function () { pwInput.style.borderColor = ""; }, 500);
@@ -243,7 +252,7 @@
     };
 
     logoutBtn.onclick = function () {
-      localStorage.removeItem(LS_AUTH);
+      forgetLogin();
       adminPanel.hidden = true;
       loginScreen.hidden = false;
       pwInput.value = "";
@@ -253,12 +262,6 @@
     pwInput.addEventListener("keypress", function (e) {
       if (e.key === "Enter") pwBtn.click();
     });
-
-    // ========== Admin Panel Logic ==========
-    function initAdmin() {
-      // [ใส่โค้ด admin จากเดิม]
-      eval(document.querySelector('script[src="assets/js/admin.js"]')?.textContent || "");
-    }
 
     checkLogin();
   </script>
