@@ -234,6 +234,7 @@
 
     function showAdmin() {
       loginScreen.hidden = true;
+      loginScreen.style.display = "none"; // CSS .login-screen { display:grid } ชนะ [hidden] จึงต้องสั่งตรงๆ
       adminPanel.hidden = false;
     }
 
@@ -255,6 +256,7 @@
       forgetLogin();
       adminPanel.hidden = true;
       loginScreen.hidden = false;
+      loginScreen.style.display = "";
       pwInput.value = "";
       pwInput.focus();
     };
