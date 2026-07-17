@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio</title>
+  <meta name="description" content="รวมผลงานเว็บที่ออกแบบและพัฒนาเอง" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="hero wrap">
+    <p class="hero__eyebrow">Portfolio</p>
+    <h1 class="hero__title" id="siteTitle">Portfolio</h1>
+    <p class="hero__intro" id="siteIntro"></p>
+    <hr class="hero__rule" />
+  </header>
+
+  <main class="wrap">
+    <nav class="filters" id="filters" aria-label="หมวดหมู่ผลงาน"></nav>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>ยังไม่มีผลงานในหมวดนี้</p>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span id="footTitle"></span>
+    </div>
+  </footer>
+
+  <!-- Detail modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="modal__box" style="position:relative">
+      <button class="modal__close" id="mClose" aria-label="ปิด">×</button>
+      <div class="modal__media" id="mMedia"></div>
+      <div class="modal__body">
+        <p class="modal__cat" id="mCat"></p>
+        <h2 class="modal__title" id="mTitle"></h2>
+        <p class="modal__desc" id="mDesc"></p>
+        <div class="tags" id="mTags"></div>
+        <div class="links" id="mLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
