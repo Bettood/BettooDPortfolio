@@ -104,7 +104,10 @@
       <p>กรอกรหัสผ่านเพื่อเข้าจัดการผลงาน</p>
       <div class="field">
         <label for="pwInput">รหัสผ่าน</label>
-        <input id="pwInput" type="password" placeholder="••••••••" autocomplete="off" />
+        <div style="position:relative">
+          <input id="pwInput" type="password" placeholder="กรอกรหัสผ่านตรงนี้" autocomplete="off" style="padding-right:44px" />
+          <button type="button" id="pwToggle" title="ดู/ซ่อนรหัส" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;cursor:pointer;font-size:16px;color:var(--ink-soft)">👁</button>
+        </div>
       </div>
       <button class="btn" id="pwBtn">เข้าสู่ระบบ</button>
       <p class="hint" style="margin-top:20px">✓ URL นี้ซ่อนอยู่เพื่อความปลอดภัย</p>
@@ -212,7 +215,12 @@
     var adminPanel = document.getElementById("adminPanel");
     var pwInput = document.getElementById("pwInput");
     var pwBtn = document.getElementById("pwBtn");
+    var pwToggle = document.getElementById("pwToggle");
     var logoutBtn = document.getElementById("logoutBtn");
+
+    pwToggle.onclick = function () {
+      pwInput.type = pwInput.type === "password" ? "text" : "password";
+    };
 
     function checkLogin() {
       if (localStorage.getItem(LS_AUTH) === "true") {
